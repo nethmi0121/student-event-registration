@@ -88,7 +88,7 @@ function RegistrationForm() {
       break;
 
     case "email":
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+      if (/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(value))
         delete newErrors.email;
       break;
 
@@ -141,8 +141,8 @@ function RegistrationForm() {
     if (!/^IT\d{8}$/.test(formData.studentId))
       newErrors.studentId = "Invalid Student ID";
 
-    if (!/^[^\s@]+@[^\s@]+\.(edu|ac\.lk)$/.test(formData.email))
-      newErrors.email = "University email required";
+    if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(formData.email))
+      newErrors.email = "Only Gmail addresses are allowed";
 
     if (!/^\d{10}$/.test(formData.contactNumber))
       newErrors.contactNumber = "Must be 10 digits";
