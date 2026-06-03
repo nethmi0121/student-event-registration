@@ -3,19 +3,20 @@ import SubmittedDetails from "./SubmittedDetails";
 
 function RegistrationForm() {
   const initialState = {
-    fullName: "",
-    studentId: "",
-    email: "",
-    contactNumber: "",
-    dob: "",
-    gender: "",
-    password: "",
-    confirmPassword: "",
-    academicYear: "",
-    participationMode: "",
-    comments: "",
-    agreement: false,
-  };
+  fullName: "",
+  studentId: "",
+  email: "",
+  contactNumber: "",
+  dob: "",
+  gender: "",
+  password: "",
+  confirmPassword: "",
+  academicYear: "",
+  participationMode: "",
+  comments: "",
+  studentImage: null,
+  agreement: false,
+};
 
   const [formData, setFormData] = useState(initialState);
   const [errors, setErrors] = useState({});
@@ -24,6 +25,47 @@ function RegistrationForm() {
 
   const handleChange = (e) => {
   const { name, value, checked, type } = e.target;
+
+  if (type === "file") {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/jpg",
+      "image/png",
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      setErrors({
+        ...errors,
+        studentImage:
+          "Only JPG, JPEG and PNG files are allowed",
+      });
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setErrors({
+        ...errors,
+        studentImage: "Maximum file size is 2MB",
+      });
+      return;
+    }
+
+    setErrors({
+      ...errors,
+      studentImage: "",
+    });
+
+    setFormData({
+      ...formData,
+      studentImage: file,
+    });
+
+    return;
+  }
 
   const updatedFormData = {
     ...formData,
@@ -57,7 +99,9 @@ function RegistrationForm() {
 
     case "password":
       if (
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/.test(value)
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/.test(
+          value
+        )
       )
         delete newErrors.password;
       break;
@@ -286,6 +330,37 @@ function RegistrationForm() {
         </div>
 
         <p>{errors.participationMode}</p>
+
+        <h3>Student ID Image</h3>
+
+            <input
+                type="file"
+                name="studentImage"
+                accept=".jpg,.jpeg,.png"
+                onChange={handleChange}
+            />
+
+        <p>{errors.studentImage}</p>
+
+        {formData.studentImage && (
+        <>
+        <small>
+             Selected File: {formData.studentImage.name}
+        </small>
+
+        <br />
+
+        <img
+      src={URL.createObjectURL(formData.studentImage)}
+      alt="Student ID Preview"
+      style={{
+        width: "200px",
+        marginTop: "10px",
+        borderRadius: "10px",
+      }}
+    />
+  </>
+)}
 
         <textarea
           name="comments"

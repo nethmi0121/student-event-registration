@@ -10,6 +10,21 @@ function SubmittedDetails({ data }) {
       <p><strong>Participation Mode:</strong> {data.participationMode}</p>
       <p><strong>Gender:</strong> {data.gender}</p>
       <p><strong>Comments:</strong> {data.comments}</p>
+
+      {data.studentImage && (
+        <>
+          <p>
+            <strong>Uploaded Image:</strong>{" "}
+            {data.studentImage.name}
+          </p>
+
+          <img
+            src={URL.createObjectURL(data.studentImage)}
+            alt="Student ID"
+            width="200"
+          />
+        </>
+      )}
     </div>
   );
 }
