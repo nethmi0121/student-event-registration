@@ -23,13 +23,56 @@ function RegistrationForm() {
   const [success, setSuccess] = useState("");
 
   const handleChange = (e) => {
-    const { name, value, checked, type } = e.target;
+  const { name, value, checked, type } = e.target;
 
-    setFormData({
-      ...formData,
-      [name]: type === "checkbox" ? checked : value,
-    });
+  const updatedFormData = {
+    ...formData,
+    [name]: type === "checkbox" ? checked : value,
   };
+
+  setFormData(updatedFormData);
+
+  let newErrors = { ...errors };
+
+  switch (name) {
+    case "fullName":
+      if (/^[A-Za-z ]{3,}$/.test(value))
+        delete newErrors.fullName;
+      break;
+
+    case "studentId":
+      if (/^IT\d{8}$/.test(value))
+        delete newErrors.studentId;
+      break;
+
+    case "email":
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+        delete newErrors.email;
+      break;
+
+    case "contactNumber":
+      if (/^\d{10}$/.test(value))
+        delete newErrors.contactNumber;
+      break;
+
+    case "password":
+      if (
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/.test(value)
+      )
+        delete newErrors.password;
+      break;
+
+    case "confirmPassword":
+      if (value === updatedFormData.password)
+        delete newErrors.confirmPassword;
+      break;
+
+    default:
+      break;
+  }
+
+  setErrors(newErrors);
+};
 
   const getPasswordStrength = () => {
     let score = 0;
@@ -94,21 +137,21 @@ function RegistrationForm() {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const validationErrors = validate();
+  const validationErrors = validate();
 
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
+  console.log(validationErrors); 
 
-    setErrors({});
-    setSubmittedData(formData);
-    setSuccess(
-      "Student event registration submitted successfully!"
-    );
-  };
+  if (Object.keys(validationErrors).length > 0) {
+    setErrors(validationErrors);
+    return;
+  }
+
+  setErrors({});
+  setSubmittedData(formData);
+  setSuccess("Student event registration submitted successfully!");
+};
 
   const handleReset = () => {
     setFormData(initialState);
@@ -264,7 +307,7 @@ function RegistrationForm() {
             checked={formData.agreement}
             onChange={handleChange}
           />
-          I agree
+            I confirm that the information provided is accurate and I agree to abide by the rules and regulations of the event.
         </label>
 
         <p>{errors.agreement}</p>
